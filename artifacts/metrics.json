@@ -1,0 +1,518 @@
+{
+ "embeddings": "sentence-transformers",
+ "intent": {
+  "random_split_accuracy_INFLATED": 1.0,
+  "grouped_split_accuracy": 0.7,
+  "grouped_split_macro_f1": 0.6,
+  "qa_pairs_accuracy": 0.95,
+  "qa_pairs_n": 20,
+  "grouped_report": {
+   "Account Access": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 50.0
+   },
+   "Fraud/Unauthorized": {
+    "precision": 0.6428571428571429,
+    "recall": 0.9,
+    "f1-score": 0.75,
+    "support": 50.0
+   },
+   "KYC": {
+    "precision": 0.75,
+    "recall": 0.9,
+    "f1-score": 0.8181818181818182,
+    "support": 50.0
+   },
+   "Loan": {
+    "precision": 0.7142857142857143,
+    "recall": 1.0,
+    "f1-score": 0.8333333333333334,
+    "support": 50.0
+   },
+   "accuracy": 0.7,
+   "macro avg": {
+    "precision": 0.5267857142857143,
+    "recall": 0.7,
+    "f1-score": 0.600378787878788,
+    "support": 200.0
+   },
+   "weighted avg": {
+    "precision": 0.5267857142857143,
+    "recall": 0.7,
+    "f1-score": 0.6003787878787878,
+    "support": 200.0
+   }
+  },
+  "grouped_confusion": {
+   "labels": [
+    "Account Access",
+    "Fraud/Unauthorized",
+    "KYC",
+    "Loan"
+   ],
+   "matrix": [
+    [
+     0,
+     25,
+     10,
+     15
+    ],
+    [
+     0,
+     45,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     45,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     50
+    ]
+   ]
+  },
+  "qa_errors": [
+   {
+    "question": "I'm locked out of my net banking. How do I regain access?",
+    "true": "Account Access",
+    "pred": "Fraud/Unauthorized"
+   }
+  ]
+ },
+ "sentiment": {
+  "avg_distinct_labels_for_same_question": 3.279,
+  "questions_with_conflicting_labels": 39,
+  "questions_total": 43,
+  "text_model_grouped_accuracy": 0.175,
+  "majority_class_baseline": 0.195,
+  "conclusion": "Same text carries different sentiment labels, so text cannot predict them; a transparent keyword-based urgency detector is used instead."
+ },
+ "risk": {
+  "grouped_accuracy_model_only": 0.65,
+  "grouped_accuracy_model_plus_rules": 0.7,
+  "grouped_high_risk_recall_model_only": 0.714,
+  "grouped_high_risk_recall_model_plus_rules": 0.971,
+  "qa_pairs_accuracy_model_plus_rules": 0.9
+ },
+ "fraud": {
+  "test_size": 500,
+  "fraud_rate": 0.122,
+  "all_columns_model_LEAKY": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "roc_auc": 1.0,
+   "pr_auc": 1.0,
+   "confusion_matrix": [
+    [
+     439,
+     0
+    ],
+    [
+     0,
+     61
+    ]
+   ]
+  },
+  "columns_that_alone_separate_fraud_perfectly": [
+   "merchant_category",
+   "city",
+   "is_international",
+   "geo_anomaly_flag"
+  ],
+  "behaviour_only_model": {
+   "precision": 0.443,
+   "recall": 0.836,
+   "f1": 0.58,
+   "roc_auc": 0.937,
+   "pr_auc": 0.831,
+   "confusion_matrix": [
+    [
+     375,
+     64
+    ],
+    [
+     10,
+     51
+    ]
+   ]
+  },
+  "behaviour_only_5fold_roc_auc": 0.938,
+  "behaviour_only_feature_importance": {
+   "amount_inr": 0.512,
+   "hour_of_day": 0.027,
+   "is_night": 0.003,
+   "is_weekend": 0.004,
+   "log_amount": 0.455
+  }
+ },
+ "retrieval": {
+  "n_evaluated": 17,
+  "n_skipped_no_policy_document": 3,
+  "doc_hit@1": 0.882,
+  "section_hit@1": 0.647,
+  "section_hit@3": 0.824,
+  "section_mrr@5": 0.755,
+  "mean_top1_similarity": 0.515,
+  "per_question": [
+   {
+    "question": "I noticed an unauthorized transaction of ₹15,000 on my account. What should I do?",
+    "expected": "Fraud Handling Policy §3, §4",
+    "top1": "Fraud Handling Policy §6",
+    "top1_score": 0.554,
+    "section_rank": 3.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "How long does fraud investigation take?",
+    "expected": "Fraud Handling Policy §4",
+    "top1": "Fraud Handling Policy §4",
+    "top1_score": 0.607,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "Someone used my OTP to transfer money. Can I get a refund?",
+    "expected": "Fraud Handling Policy §3.2, §6",
+    "top1": "Refund & Dispute Policy §6",
+    "top1_score": 0.446,
+    "section_rank": null,
+    "doc_rank": 2
+   },
+   {
+    "question": "Multiple small transactions are showing up that I didn't make",
+    "expected": "Fraud Handling Policy §5 High Risk",
+    "top1": "Fraud Handling Policy §3",
+    "top1_score": 0.345,
+    "section_rank": 4.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "I received an OTP I didn't request. Is my account safe?",
+    "expected": "Fraud Handling Policy §5, §6.2",
+    "top1": "Fraud Handling Policy §8",
+    "top1_score": 0.416,
+    "section_rank": 4.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "What is the minimum CIBIL score required for a personal loan?",
+    "expected": "Loan Processing Policy §2.2",
+    "top1": "Loan Processing Policy §2",
+    "top1_score": 0.594,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "How long will my home loan take to get approved?",
+    "expected": "Loan Processing Policy §4.3",
+    "top1": "Loan Processing Policy §4",
+    "top1_score": 0.585,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "Can I foreclose my floating rate home loan without charges?",
+    "expected": "Loan Processing Policy §7.1",
+    "top1": "Loan Processing Policy §7",
+    "top1_score": 0.561,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "My loan application was rejected. What can I do?",
+    "expected": "Loan Processing Policy §6",
+    "top1": "Loan Processing Policy §6",
+    "top1_score": 0.581,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "I lost my job. Can I pause my loan EMIs?",
+    "expected": "Loan Processing Policy — Restructuring clause",
+    "top1": "Loan Processing Policy §8",
+    "top1_score": 0.34,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "Why is my account restricted? I submitted KYC documents last week.",
+    "expected": "KYC Policy §6.1",
+    "top1": "KYC Policy §7",
+    "top1_score": 0.648,
+    "section_rank": 2.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "My Aadhaar name and bank name don't match. How do I fix this?",
+    "expected": "KYC Policy §2.1",
+    "top1": "Loan Processing Policy §3",
+    "top1_score": 0.355,
+    "section_rank": 2.0,
+    "doc_rank": 2
+   },
+   {
+    "question": "What documents do I need for KYC?",
+    "expected": "KYC Policy §2.1",
+    "top1": "KYC Policy §2",
+    "top1_score": 0.685,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "How often do I need to update my KYC?",
+    "expected": "KYC Policy §4",
+    "top1": "KYC Policy §4",
+    "top1_score": 0.662,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "I got a call from someone claiming to be from the bank asking for my CVV",
+    "expected": "Fraud Handling Policy §8.4",
+    "top1": "Fraud Handling Policy §8",
+    "top1_score": 0.427,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "What is the maximum education loan I can get for studying abroad?",
+    "expected": "Loan Processing Policy §1.4",
+    "top1": "Loan Processing Policy §1",
+    "top1_score": 0.473,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   },
+   {
+    "question": "My video KYC keeps failing. What should I do?",
+    "expected": "KYC Policy §5",
+    "top1": "KYC Policy §5",
+    "top1_score": 0.474,
+    "section_rank": 1.0,
+    "doc_rank": 1
+   }
+  ]
+ },
+ "response": {
+  "n": 20,
+  "generation_mode": {
+   "groq": 20
+  },
+  "answer_similarity_to_ideal_mean": 0.716,
+  "key_fact_recall_mean": 0.404,
+  "action_keyword_recall_mean": 0.741,
+  "end_to_end_intent_accuracy": 0.95,
+  "end_to_end_risk_accuracy": 0.85,
+  "median_latency_ms": 1545,
+  "per_question": [
+   {
+    "id": "QA001",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.367,
+    "fact_recall": 0.0,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 1879
+   },
+   {
+    "id": "QA002",
+    "intent_ok": true,
+    "risk_ok": false,
+    "answer_similarity": 0.701,
+    "fact_recall": 0.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 1383
+   },
+   {
+    "id": "QA003",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.434,
+    "fact_recall": null,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 1634
+   },
+   {
+    "id": "QA004",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.727,
+    "fact_recall": null,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 1325
+   },
+   {
+    "id": "QA005",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.86,
+    "fact_recall": null,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 1545
+   },
+   {
+    "id": "QA006",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.921,
+    "fact_recall": 0.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 998
+   },
+   {
+    "id": "QA007",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.895,
+    "fact_recall": 0.0,
+    "action_recall": 0.0,
+    "mode": "groq",
+    "latency_ms": 1315
+   },
+   {
+    "id": "QA008",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.895,
+    "fact_recall": 1.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 1055
+   },
+   {
+    "id": "QA009",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.637,
+    "fact_recall": 0.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 1546
+   },
+   {
+    "id": "QA010",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.821,
+    "fact_recall": 1.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 1430
+   },
+   {
+    "id": "QA011",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.422,
+    "fact_recall": 1.0,
+    "action_recall": 0.6666666666666666,
+    "mode": "groq",
+    "latency_ms": 1330
+   },
+   {
+    "id": "QA012",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.65,
+    "fact_recall": 0.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 1338
+   },
+   {
+    "id": "QA013",
+    "intent_ok": true,
+    "risk_ok": false,
+    "answer_similarity": 0.648,
+    "fact_recall": 1.0,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 5927
+   },
+   {
+    "id": "QA014",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.786,
+    "fact_recall": 1.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 5693
+   },
+   {
+    "id": "QA015",
+    "intent_ok": false,
+    "risk_ok": false,
+    "answer_similarity": 0.806,
+    "fact_recall": null,
+    "action_recall": 1.0,
+    "mode": "groq",
+    "latency_ms": 5515
+   },
+   {
+    "id": "QA016",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.756,
+    "fact_recall": null,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 5788
+   },
+   {
+    "id": "QA017",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.826,
+    "fact_recall": null,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 7145
+   },
+   {
+    "id": "QA018",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.664,
+    "fact_recall": 0.0,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 6071
+   },
+   {
+    "id": "QA019",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.889,
+    "fact_recall": 0.25,
+    "action_recall": null,
+    "mode": "groq",
+    "latency_ms": 5640
+   },
+   {
+    "id": "QA020",
+    "intent_ok": true,
+    "risk_ok": true,
+    "answer_similarity": 0.614,
+    "fact_recall": null,
+    "action_recall": 0.0,
+    "mode": "groq",
+    "latency_ms": 1426
+   }
+  ]
+ }
+}
